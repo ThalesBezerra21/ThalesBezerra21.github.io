@@ -19,12 +19,12 @@ window.CONTENT = {
       "hero.cta1": "ver o que eu fiz ↓",
       "hero.cta2": "me mande um oi →",
       "hero.caption": "esse sou eu :)",
-      "hero.note": "antes da IA: mobile, web e até assembly x86, só por diversão",
+      "hero.note": "antes da IA: mobile, web, Java… um pouco de tudo",
       "about.aside": "um pouco de mim",
       "about.title": "Sobre",
       "about.body":
         "<p>Sou engenheiro de software em Recife, focado em <strong>IA aplicada</strong>. No dia a dia, desenho e coloco em produção agentes baseados em LLMs: orquestração com LangGraph, integração com ferramentas e APIs, e todo o backend que faz isso funcionar de forma confiável.</p>" +
-        "<p>Antes da IA tomar conta do meu tempo, passei por mobile (React Native, Flutter), web (Next.js, TypeScript), Java e até por <em>assembly x86</em>, só pela diversão. Gosto de entender as coisas desde a base.</p>" +
+        "<p>Antes da IA tomar conta do meu tempo, passei por mobile (React Native, Flutter), web (Next.js, TypeScript) e Java. Gosto de entender as coisas desde a base.</p>" +
         "<p>Fora do código, sou do tipo que <span class=\"circled\">faz um app</span> só pra registrar os livros que lê.</p>",
       "stack.aside": "o que tem na caixa",
       "stack.title": "Ferramentas",
@@ -39,7 +39,7 @@ window.CONTENT = {
       "contact.title": "Bora <span class=\"circled\">conversar</span>?",
       "contact.body":
         "Sobre <em>agentes</em>, LLMs em produção, um projeto novo ou livros bons. Me chama em qualquer um desses:",
-      footer: "feito à mão, de verdade, em Recife",
+      footer: "Recife, PE · Brasil",
     },
     en: {
       skip: "Skip to content",
@@ -56,12 +56,12 @@ window.CONTENT = {
       "hero.cta1": "see what I've made ↓",
       "hero.cta2": "say hi →",
       "hero.caption": "that's me :)",
-      "hero.note": "before AI: mobile, web and even x86 assembly, just for fun",
+      "hero.note": "before AI: mobile, web, Java… a bit of everything",
       "about.aside": "a bit about me",
       "about.title": "About",
       "about.body":
         "<p>I'm a software engineer based in Recife, Brazil, focused on <strong>applied AI</strong>. Day to day I design and ship LLM-based agents: orchestration with LangGraph, tool and API integrations, and all the backend that makes it run reliably.</p>" +
-        "<p>Before AI took over my time, I went through mobile (React Native, Flutter), web (Next.js, TypeScript), Java and even <em>x86 assembly</em>, just for fun. I like understanding things from the ground up.</p>" +
+        "<p>Before AI took over my time, I went through mobile (React Native, Flutter), web (Next.js, TypeScript) and Java. I like understanding things from the ground up.</p>" +
         "<p>Outside of code, I'm the kind of person who <span class=\"circled\">builds an app</span> just to track the books I read.</p>",
       "stack.aside": "what's in the box",
       "stack.title": "Toolbox",
@@ -76,13 +76,13 @@ window.CONTENT = {
       "contact.title": "Let's <span class=\"circled\">talk</span>?",
       "contact.body":
         "About <em>agents</em>, LLMs in production, a new project or good books. Reach me on any of these:",
-      footer: "handmade, for real, in Recife",
+      footer: "Recife, Brazil",
     },
   },
 
   stack: [
     { group: { pt: "IA & LLMs", en: "AI & LLMs" }, items: ["LangChain", "LangGraph", "Agents & tool calling", "RAG", "Prompt engineering"] },
-    { group: { pt: "Linguagens", en: "Languages" }, items: ["Python", "TypeScript", "JavaScript", "Java", "Dart", "C", "Assembly x86"] },
+    { group: { pt: "Linguagens", en: "Languages" }, items: ["Python", "TypeScript", "JavaScript", "Java", "Dart", "C"] },
     { group: { pt: "Web & Backend", en: "Web & Backend" }, items: ["Next.js", "React", "Node.js", "Drizzle ORM", "SQLite", "Tailwind CSS"] },
     { group: { pt: "Mobile", en: "Mobile" }, items: ["React Native", "Expo", "Flutter"] },
     { group: { pt: "Qualidade & DevOps", en: "Quality & DevOps" }, items: ["Playwright", "Cucumber / BDD", "Docker", "Git", "Linux / WSL"] },
@@ -138,18 +138,6 @@ window.CONTENT = {
       code: "https://github.com/ThalesBezerra21/shelfmate",
       demo: "https://play.google.com/store/apps/details?id=com.thalesbezerra.booktracker",
       art: "shelf",
-    },
-    {
-      title: "WordleX86",
-      year: "2023",
-      kind: { pt: "Jogo · bare metal", en: "Game · bare metal" },
-      desc: {
-        pt: "Wordle rodando direto em assembly x86, sem sistema operacional. Puro for fun.",
-        en: "Wordle running straight on x86 assembly, no operating system. Just for fun.",
-      },
-      tags: ["Assembly x86", "NASM", "Docker"],
-      code: "https://github.com/ThalesBezerra21/WordleX86",
-      art: "wordle",
     },
     {
       title: "YouTube Downloader",

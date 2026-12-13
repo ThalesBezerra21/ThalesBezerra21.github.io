@@ -50,19 +50,6 @@
       });
       return s;
     },
-    wordle: () => {
-      const rows = ["CRANE", "SHOUT", "ASSEM"];
-      const st = [[0, 2, 1, 0, 0], [1, 0, 0, 0, 2], [2, 2, 2, 2, 2]];
-      let s = "";
-      rows.forEach((r, j) => [...r].forEach((ch, i) => {
-        const x = 128 + i * 34, y = 22 + j * 36, v = st[j][i];
-        const fill = v === 2 ? "var(--accent)" : v === 1 ? "var(--accent-soft)" : "var(--card)";
-        const col = v === 2 ? "var(--accent-ink)" : "var(--text)";
-        s += `<rect x="${x}" y="${y}" width="30" height="30" rx="4" fill="${fill}" stroke="${v ? "var(--accent)" : "var(--line)"}"/>`;
-        s += `<text x="${x + 15}" y="${y + 20}" text-anchor="middle" font-family="DM Mono" font-weight="700" font-size="14" fill="${col}">${ch}</text>`;
-      }));
-      return s;
-    },
     yt: () => `
       <rect x="130" y="30" width="160" height="90" rx="14" fill="var(--card)" stroke="var(--line)"/>
       <path d="M198 58 L228 75 L198 92 Z" fill="var(--accent)"/>
@@ -158,7 +145,66 @@
   };
   addEventListener("scroll", onScroll, { passive: true });
 
+  /* ---------- partículas ---------- */
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function graphBg() {
+    const cv = document.getElementById("graph");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    let W, H, nodes, dpr;
+    const N = innerWidth < 700 ? 22 : 46;
+    const resize = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      nodes = Array.from({ length: N }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
+        r: 1.5 + Math.random() * 2, p: Math.random(),
+      }));
+    };
+    resize();
+    addEventListener("resize", resize);
+    const cssVar = (v) => getComputedStyle(root).getPropertyValue(v).trim();
+    let pulses = [];
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const a = cssVar("--pen"), l = cssVar("--ink-soft");
+      for (let i = 0; i < N; i++) {
+        const n = nodes[i];
+        if (!reduced) { n.x += n.vx; n.y += n.vy; }
+        if (n.x < 0 || n.x > W) n.vx *= -1;
+        if (n.y < 0 || n.y > H) n.vy *= -1;
+        for (let j = i + 1; j < N; j++) {
+          const m = nodes[j], d = Math.hypot(n.x - m.x, n.y - m.y);
+          if (d < 150) {
+            ctx.globalAlpha = (1 - d / 150) * 0.28;
+            ctx.strokeStyle = l; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y); ctx.stroke();
+            if (!reduced && Math.random() < 0.0008 && pulses.length < 8) pulses.push({ a: n, b: m, t: 0 });
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      pulses = pulses.filter((p) => (p.t += 0.02) < 1);
+      pulses.forEach((p) => {
+        const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
+        ctx.fillStyle = a; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 7); ctx.fill();
+      });
+      nodes.forEach((n) => {
+        ctx.fillStyle = n.p > 0.8 ? a : l;
+        ctx.globalAlpha = n.p > 0.8 ? 0.85 : 0.45;
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      if (!reduced) requestAnimationFrame(draw);
+    };
+    draw();
+  }
+
   document.getElementById("year").textContent = new Date().getFullYear();
   render();
   onScroll();
+  graphBg();
 })();
