@@ -103,6 +103,18 @@ window.CONTENT = {
 
   projects: [
     {
+      title: "Modo Simples",
+      year: "2026",
+      kind: { pt: "Launcher Android", en: "Android launcher" },
+      desc: {
+        pt: "Launcher inspirado no Acesso Assistido do iPhone: só os apps escolhidos, em blocos grandes, e PIN para voltar ao celular normal. Com bloqueio total e resumo diário de uso.",
+        en: "Launcher inspired by iPhone's Assistive Access: only the chosen apps, in large tiles, and a PIN to get back to the regular phone. With full lockdown and a daily usage summary.",
+      },
+      tags: ["Kotlin", "Android", "Device Policy", "Lock Task Mode"],
+      code: "https://github.com/ThalesBezerra21/modo-simples-launcher",
+      art: "launcher",
+    },
+    {
       title: "Vibe Prova",
       year: "2026",
       kind: { pt: "Web app", en: "Web app" },

@@ -14,6 +14,19 @@
 
   /* ---------- project cover art (generated SVG) ---------- */
   const arts = {
+    launcher: () => {
+      // celular com 4 blocos grandes e o cadeado no canto
+      let s = `<rect x="160" y="8" width="100" height="136" rx="16" fill="var(--card)" stroke="var(--line)"/>`;
+      s += `<rect x="172" y="24" width="34" height="7" rx="3.5" fill="var(--line)"/>`;
+      s += `<circle cx="242" cy="27" r="7" fill="none" stroke="var(--accent)"/>`;
+      s += `<path d="M239 27 v-2.5 a3 3 0 0 1 6 0 V27" fill="none" stroke="var(--accent)" stroke-width="1.2"/>`;
+      [[172, 44], [214, 44], [172, 86], [214, 86]].forEach(([x, y], i) => {
+        s += `<rect x="${x}" y="${y}" width="34" height="34" rx="8" fill="${i === 0 ? "var(--accent-soft)" : "var(--card)"}" stroke="${i === 0 ? "var(--accent)" : "var(--line)"}"/>`;
+        s += `<circle cx="${x + 17}" cy="${y + 14}" r="6" fill="${i === 0 ? "var(--accent)" : "var(--line)"}"/>`;
+        s += `<rect x="${x + 9}" y="${y + 24}" width="16" height="4" rx="2" fill="var(--line)"/>`;
+      });
+      return s;
+    },
     prova: () => {
       let s = "";
       for (let i = 0; i < 3; i++) {
