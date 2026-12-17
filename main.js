@@ -14,6 +14,19 @@
 
   /* ---------- project cover art (generated SVG) ---------- */
   const arts = {
+    psy: () => {
+      // balão de pensamento com pensamentos selecionados e um trecho destacado
+      let s = `<path d="M110 22 h200 a14 14 0 0 1 14 14 v62 a14 14 0 0 1 -14 14 h-176 l-16 14 v-14 h-8 a14 14 0 0 1 -14 -14 v-62 a14 14 0 0 1 14 -14 z" fill="var(--card)" stroke="var(--line)"/>`;
+      [44, 66, 88].forEach((y, i) => {
+        const on = i !== 1;
+        s += `<rect x="122" y="${y - 7}" width="14" height="14" rx="4" fill="${on ? "var(--accent)" : "none"}" stroke="${on ? "var(--accent)" : "var(--line)"}"/>`;
+        if (on) s += `<path d="M125.5 ${y} l3 3 l5 -6" fill="none" stroke="var(--card)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+        s += `<rect x="146" y="${y - 3}" width="${[130, 96, 150][i]}" height="6" rx="3" fill="var(--line)"/>`;
+      });
+      s += `<rect x="188" y="${88 - 6}" width="70" height="12" rx="3" fill="var(--accent-soft)"/>`;
+      s += `<circle cx="104" cy="134" r="5" fill="var(--card)" stroke="var(--line)"/><circle cx="92" cy="144" r="3" fill="var(--card)" stroke="var(--line)"/>`;
+      return s;
+    },
     launcher: () => {
       // celular com 4 blocos grandes e o cadeado no canto
       let s = `<rect x="160" y="8" width="100" height="136" rx="16" fill="var(--card)" stroke="var(--line)"/>`;
@@ -116,7 +129,7 @@
         <p class="tags">${p.tags.map(esc).join(" · ")}</p>
         <div class="links">
           ${p.code ? `<a href="${p.code}" target="_blank" rel="noopener">${t("projects.code")} ↗</a>` : ""}
-          ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">${t("projects.demo")} ↗</a>` : ""}
+          ${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener">${t(p.demoLabel || "projects.demo")} ↗</a>` : ""}
         </div>
       </article>`).join("");
 

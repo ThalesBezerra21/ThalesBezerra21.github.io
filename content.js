@@ -35,6 +35,7 @@ window.CONTENT = {
       "projects.more": "tem mais no GitHub →",
       "projects.code": "código",
       "projects.demo": "baixar o app",
+      "projects.site": "abrir o site",
       "contact.aside": "prometo responder",
       "contact.title": "Bora <span class=\"circled\">conversar</span>?",
       "contact.body":
@@ -72,6 +73,7 @@ window.CONTENT = {
       "projects.more": "more on GitHub →",
       "projects.code": "code",
       "projects.demo": "get the app",
+      "projects.site": "open the site",
       "contact.aside": "I promise to reply",
       "contact.title": "Let's <span class=\"circled\">talk</span>?",
       "contact.body":
@@ -102,6 +104,19 @@ window.CONTENT = {
   ],
 
   projects: [
+    {
+      title: "psy.ai",
+      year: "2026",
+      kind: { pt: "Web app · IA", en: "Web app · AI" },
+      desc: {
+        pt: "Ferramenta de autorreflexão baseada em TCC: você descreve uma situação, escolhe os pensamentos automáticos que reconhece e a IA aponta as distorções cognitivas por trás deles. Sem banco de dados: o histórico fica no navegador, e a chave da API fica protegida num proxy serverless.",
+        en: "CBT-based self-reflection tool: describe a situation, pick the automatic thoughts you recognize, and the AI points out the cognitive distortions behind them. No database: history stays in the browser, and the API key is kept behind a serverless proxy.",
+      },
+      tags: ["React", "Vite", "OpenRouter", "OpenAI SDK", "Vercel Functions", "localStorage"],
+      demo: "https://psy-ai.vercel.app/",
+      demoLabel: "projects.site",
+      art: "psy",
+    },
     {
       title: "Modo Simples",
       year: "2026",
